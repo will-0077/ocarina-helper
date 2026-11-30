@@ -1,0 +1,9 @@
+{
+  "name": "oot-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "时之笛辅助器 — Ocarina of Time 地图助手核心 Web 应用",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

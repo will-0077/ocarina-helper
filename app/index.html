@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1f2e">
+<title>时之笛辅助器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 侧边栏：地区列表 -->
+  <aside id="sidebar">
+    <div id="brand">
+      <span id="brandIcon">🗡️</span>
+      <div>
+        <div id="brandName">时之笛辅助器</div>
+        <div id="brandSub">Ocarina of Time 地图助手</div>
+      </div>
+    </div>
+    <div id="searchBox">
+      <input id="searchInput" type="search" placeholder="搜索地区 / 迷宫…" autocomplete="off">
+    </div>
+    <nav id="placeList"></nav>
+    <div id="sidebarFooter">
+      <button id="aboutBtn" class="linkBtn">关于与版权</button>
+    </div>
+  </aside>
+  <div id="sidebarMask"></div>
+
+  <!-- 主区域 -->
+  <main id="main">
+    <header id="topbar">
+      <button id="menuBtn" aria-label="菜单">☰</button>
+      <div id="placeTitle">
+        <div id="placeName">海拉鲁全图</div>
+        <div id="placeMeta"></div>
+      </div>
+      <div id="floorTabs"></div>
+      <button id="filterBtn" aria-label="筛选">⚲</button>
+    </header>
+
+    <div id="catBar"></div>
+
+    <div id="mapView">
+      <div id="mapContent">
+        <img id="mapImg" alt="地图" draggable="false">
+        <div id="markerLayer"></div>
+      </div>
+      <div id="mapLoading"><div class="spinner"></div><div>地图加载中…</div></div>
+      <div id="mapError" hidden>
+        <div>😕 地图加载失败</div>
+        <div class="small">需要联网加载地图图片，请检查网络后重试</div>
+        <button id="retryBtn">重试</button>
+      </div>
+      <div id="zoomCtl">
+        <button id="zoomIn" aria-label="放大">＋</button>
+        <button id="zoomOut" aria-label="缩小">－</button>
+        <button id="zoomFit" aria-label="适应屏幕">⛶</button>
+      </div>
+    </div>
+
+    <footer id="statusBar">
+      <span id="progressText"></span>
+      <span id="creditText">数据: Ocarina-Atlas (AGPL) · 图片: Nintendúo</span>
+    </footer>
+  </main>
+</div>
+
+<!-- 标记详情弹窗 -->
+<div id="popup" hidden>
+  <div id="popupCard">
+    <div id="popupHead">
+      <span id="popupIcon"></span>
+      <div id="popupTitleWrap">
+        <div id="popupName"></div>
+        <div id="popupCat"></div>
+      </div>
+      <button id="popupClose" aria-label="关闭">×</button>
+    </div>
+    <div id="popupTags"></div>
+    <div id="popupDesc"></div>
+    <label id="popupCheck">
+      <input type="checkbox" id="popupCheckInput">
+      <span>已收集 / 已完成</span>
+    </label>
+  </div>
+</div>
+
+<!-- 关于弹窗 -->
+<div id="aboutModal" hidden>
+  <div id="aboutCard">
+    <h2>关于时之笛辅助器</h2>
+    <p>非商业粉丝作品，与任天堂无关。《塞尔达传说：时之笛》相关名称与素材版权归 Nintendo 所有。</p>
+    <p>地图与收集品坐标数据来自开源项目
+      <a href="https://github.com/antonioalvromero/Ocarina-Atlas" target="_blank" rel="noopener">Ocarina-Atlas</a>
+      与 <a href="https://github.com/lucasriondel/oot-remake-map" target="_blank" rel="noopener">oot-remake-map</a>（GNU AGPL-3.0），
+      地图图片版权归原作者及 Nintendúo 所有，本应用仅在运行时联网加载，不随安装包分发。</p>
+    <p>本应用源代码同样以 GNU AGPL-3.0 协议发布。</p>
+    <button id="aboutClose">关闭</button>
+  </div>
+</div>
+
+<script src="data/atlas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
