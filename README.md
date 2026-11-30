@@ -2,6 +2,11 @@
 
 《塞尔达传说：时之笛 重制版》地图辅助器：全部区域与迷宫地图、缩放浏览、多层迷宫分层显示，标记宝箱、黄金蜘蛛证明、剧情重要物品等 295 个点位，支持中文说明与收集进度记录。
 
+## 在线使用与下载
+
+- **网页版（免安装，手机/电脑浏览器直接打开）**：https://6tixmn4myqnvs.ok.kimi.link
+- **安装包（Windows / 安卓 APK）**：见 [Releases](https://github.com/will-0077/ocarina-helper/releases)
+
 三端形态：
 
 - **网页版** `app/` — 纯静态 Web 应用（`npm run dev` 启动本地服务器）
