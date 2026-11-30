@@ -25,6 +25,8 @@ cd android
 # 先同步网页资源到 assets
 cp -r ../app/index.html ../app/style.css ../app/app.js app/src/main/assets/www/
 mkdir -p app/src/main/assets/www/data && cp ../app/data/atlas.* app/src/main/assets/www/data/
+# 注意：gradle-wrapper.jar 为二进制文件未入库，
+# 请先安装 Gradle 8.11.1 并用 `gradle wrapper` 生成，或直接使用 `gradle assembleDebug`
 ./gradlew assembleDebug
 ```
 
